@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Keith Winslette B. Tollo — Architecture Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --olive:        #4A5E2B;
+      --olive-mid:    #6B7E42;
+      --olive-light:  #8FA45A;
+      --olive-pale:   #C8D5A8;
+      --cream:        #F8F6F0;
+      --white:        #FFFFFF;
+      --black:        #0F0F0D;
+      --charcoal:     #2A2A24;
+      --gold:         #B8960C;
+      --gold-light:   #D4AF37;
+      --ink:          #1E1E18;
+      --sage:         #A8B87A;
+      --moss:         #3D4F1F;
+      --grass-light:  #E8EED8;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--ink); overflow-x: hidden; cursor: none; }
+
+    /* CURSOR */
+    .cursor-dot { width: 6px; height: 6px; background: var(--olive); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform 0.1s; }
+    .cursor-ring { width: 32px; height: 32px; border: 1.5px solid var(--olive-mid); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: transform 0.18s ease, width 0.25s, height 0.25s, border-color 0.3s; opacity: 0.7; }
+    body:hover .cursor-ring { opacity: 1; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; width: 100%; padding: 22px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 500; background: rgba(248,246,240,0.86); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(74,94,43,0.12); transition: padding 0.3s; }
+    nav.scrolled { padding: 14px 5%; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 900; color: var(--olive); letter-spacing: 4px; text-transform: uppercase; }
+    .nav-logo span { display: inline-block; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; margin-left: 3px; vertical-align: middle; margin-bottom: 3px; }
+    .nav-links { display: flex; gap: clamp(16px, 3vw, 36px); list-style: none; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2.5px; color: var(--charcoal); font-weight: 500; position: relative; transition: color 0.3s; white-space: nowrap; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--olive); transition: width 0.35s ease; }
+    .nav-links a:hover { color: var(--olive); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+    .hero-left-panel { background: var(--white); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2rem,8vh,4rem) clamp(1.5rem,5vw,4rem); position: relative; border-right: 1px solid rgba(74,94,43,0.1); overflow: visible; z-index: 2; }
+    .circle-winslette { position: absolute; top: 15%; right: 5%; width: 220px; height: 220px; border-radius: 28px; background: #fff; box-shadow: 0 18px 32px rgba(0,0,0,0.12), 0 0 0 4px rgba(255,255,255,0.9), 0 0 0 8px rgba(180,150,30,0.2); z-index: 12; transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; overflow: hidden; border: 2.5px solid var(--gold-light); display: flex; align-items: center; justify-content: center; }
+    .circle-image { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 28px; transition: transform 0.4s ease; background: #F8F6F0; }
+    .circle-winslette:hover { transform: scale(1.02); box-shadow: 0 24px 40px rgba(0,0,0,0.2), 0 0 0 4px #fff, 0 0 0 10px rgba(212,175,55,0.35); border-color: var(--gold); }
+    .circle-winslette:hover .circle-image { transform: scale(1.01); }
+    .hr-grass-pattern { position: absolute; top: 0; right: 0; width: 180px; height: 100%; background-image: repeating-linear-gradient(175deg, transparent, transparent 10px, rgba(74,94,43,0.04) 10px, rgba(74,94,43,0.04) 11px); pointer-events: none; }
+    .hr-issue-tag { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--olive-mid); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+    .hr-issue-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+    .hr-name { font-family: 'Bodoni Moda', serif; font-size: clamp(2.2rem,6vw,4rem); font-weight: 600; color: var(--ink); line-height: 1.05; letter-spacing: -0.5px; margin-bottom: 20px; position: relative; z-index: 2; max-width: 85%; }
+    .hr-name span { display: block; font-weight: 400; color: var(--olive); }
+    .hr-role { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--olive-mid); margin-bottom: 32px; padding: 8px 18px; border: 1px solid var(--olive-pale); display: inline-block; }
+    .hr-bio { font-size: 0.9rem; line-height: 1.8; color: #555; max-width: 380px; margin-bottom: 40px; }
+    .hr-scroll { display: flex; align-items: center; gap: 14px; font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--olive); cursor: pointer; text-decoration: none; }
+    .scroll-line { width: 50px; height: 1px; background: var(--olive); position: relative; overflow: visible; }
+    .scroll-line::after { content: ''; position: absolute; right: -5px; top: -3px; width: 0; height: 0; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; border-left: 6px solid var(--olive); }
+    .hr-ghost { position: absolute; font-family: 'Playfair Display', serif; font-size: clamp(10rem,18vw,18rem); font-weight: 900; color: rgba(74,94,43,0.04); right: -30px; bottom: -30px; line-height: 1; pointer-events: none; user-select: none; }
+    .hero-right-image { position: relative; overflow: hidden; background: var(--moss); }
+    .hero-right-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15,15,13,0.35) 0%, rgba(74,94,43,0.25) 50%, rgba(15,15,13,0.6) 100%); pointer-events: none; z-index: 1; }
+    .hero-right-image img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) contrast(1.05); display: block; min-height: 100%; background: #2c3820; }
+    .hero-issue { position: absolute; top: 48px; left: 5%; z-index: 3; color: rgba(255,255,255,0.7); font-size: 0.7rem; letter-spacing: 3.5px; text-transform: uppercase; border-left: 2px solid var(--gold-light); padding-left: 14px; }
+    .hero-sub { position: absolute; bottom: 140px; left: 5%; z-index: 3; color: rgba(255,255,255,0.85); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hero-sub::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold-light); }
+    .hero-desc { position: absolute; bottom: 40px; left: 5%; right: 5%; z-index: 3; color: rgba(255,255,255,0.75); font-size: 0.85rem; line-height: 1.6; font-weight: 300; max-width: 460px; }
+    .hero-grass { position: absolute; bottom: 0; left: 0; width: 100%; height: 160px; z-index: 2; pointer-events: none; overflow: hidden; }
+    .cute-download-btn { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 12px 24px 12px 14px; background: linear-gradient(135deg, #d4edda 0%, #c8e6c9 50%, #e8f5e9 100%); border: 2px solid rgba(74,94,43,0.3); border-radius: 60px; text-decoration: none; cursor: pointer; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s; box-shadow: 0 4px 18px rgba(74,94,43,0.12); }
+    .cute-download-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 28px rgba(74,94,43,0.22); border-color: var(--olive); }
+    .cute-btn-icon { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); animation: bunnyBounce 2.4s ease-in-out infinite; }
+    @keyframes bunnyBounce { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+    .cute-btn-text { display: flex; flex-direction: column; gap: 2px; }
+    .cute-btn-label { font-size: 0.6rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--olive-mid); font-weight: 500; }
+    .cute-btn-main { font-family: 'Bodoni Moda', serif; font-size: 1rem; font-weight: 600; color: var(--moss); }
+
+    /* MARQUEE */
+    .vogue-divider { display: flex; align-items: center; padding: 0 5%; height: 60px; background: var(--olive); overflow: hidden; }
+    .vd-marquee { display: flex; gap: 0; white-space: nowrap; animation: marquee 22s linear infinite; }
+    .vd-marquee span { font-family: 'Playfair Display', serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 5px; text-transform: uppercase; color: rgba(255,255,255,0.5); padding: 0 28px; }
+    .vd-marquee span.accent { color: var(--gold-light); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* COMMON SECTIONS */
+    .about, .skills, .projects, .gallery-section, .contact { padding: 100px 5%; }
+    .section-label { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--olive-mid); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+    .section-heading { font-family: 'Bodoni Moda', serif; font-size: clamp(2.5rem,5vw,4.8rem); font-weight: 400; line-height: 1; color: var(--ink); margin-bottom: 48px; letter-spacing: -1px; }
+    .section-heading em { font-style: italic; color: var(--olive); }
+
+    /* ABOUT */
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px,6vw,100px); align-items: start; }
+    .about-text p { font-size: 1rem; line-height: 2; color: #4a4a42; margin-bottom: 28px; }
+    .pullquote { border-left: 3px solid var(--gold); padding: 20px 0 20px 32px; margin: 40px 0; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; color: var(--olive); line-height: 1.5; }
+    .fact-block { border-top: 1px solid rgba(74,94,43,0.15); padding: 28px 0; }
+    .fact-block:last-child { border-bottom: 1px solid rgba(74,94,43,0.15); }
+    .fact-num { font-family: 'Bodoni Moda', serif; font-size: 3rem; font-weight: 400; color: var(--olive); }
+    .fact-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-top: 6px; }
+    .photo-card { background: var(--olive); padding: 36px 28px; position: relative; margin-top: 20px; color: white; border-radius: 8px; }
+    .photo-card-text { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; line-height: 1.5; }
+    .photo-card-tag { display: inline-block; margin-top: 20px; font-size: 0.6rem; letter-spacing: 3px; background: rgba(255,255,255,0.12); padding: 6px 16px; border-radius: 40px; }
+
+    /* SKILLS */
+    .skills-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(40px,6vw,80px); }
+    .skill-bars { margin-top: 20px; }
+    .skill-item { margin-bottom: 40px; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .skill-item.visible { opacity: 1; transform: translateY(0); }
+    .skill-top { display: flex; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; }
+    .skill-name { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+    .skill-pct { font-family: 'Bodoni Moda', serif; font-size: 1rem; color: var(--olive); }
+    .bar-track { height: 3px; background: var(--grass-light); position: relative; border-radius: 10px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--olive) 0%, var(--olive-light) 100%); width: 0; transition: width 1.2s cubic-bezier(0.19,1,0.22,1); border-radius: 10px; }
+    .ed-card { padding: 32px 28px; border: 1px solid rgba(74,94,43,0.15); margin-bottom: 24px; transition: all 0.3s; border-radius: 12px; position: relative; }
+    .ed-card:hover { background: var(--grass-light); border-color: var(--olive-pale); }
+    .ed-card-title { font-family: 'Bodoni Moda', serif; font-size: 1.3rem; font-weight: 400; margin-bottom: 10px; }
+    .ed-card-desc { font-size: 0.85rem; line-height: 1.7; color: #555; }
+    .ed-card-num { position: absolute; top: 16px; right: 24px; font-family: 'Bodoni Moda', serif; font-size: 3.8rem; font-weight: 900; color: rgba(74,94,43,0.07); line-height: 1; }
+
+    /* PROJECTS */
+    .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 60px; }
+    .proj-card { position: relative; overflow: hidden; border-radius: 20px; cursor: pointer; transition: transform 0.2s; background: var(--charcoal); }
+    .proj-placeholder { width: 100%; height: 100%; min-height: 260px; background: linear-gradient(135deg, var(--moss) 0%, var(--olive-mid) 100%); display: flex; align-items: center; justify-content: center; transition: transform 0.7s ease; }
+    .proj-card.featured .proj-placeholder { min-height: 540px; }
+    .proj-placeholder-inner p { color: rgba(255,255,240,0.7); font-size: 0.8rem; letter-spacing: 1px; margin-top: 8px; }
+    .proj-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 30px 24px 24px; background: linear-gradient(transparent, rgba(0,0,0,0.85) 70%); color: white; transform: translateY(12px); transition: transform 0.4s; }
+    .proj-card:hover .proj-info { transform: translateY(0); }
+    .proj-cat { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--olive-light); margin-bottom: 8px; }
+    .proj-title { font-family: 'Bodoni Moda', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 8px; }
+    .proj-link { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 10px; }
+    .proj-link::after { content: '→'; transition: transform 0.3s; }
+    .proj-card:hover .proj-link { color: var(--gold-light); }
+    .proj-card:hover .proj-link::after { transform: translateX(5px); }
+
+    /* ============================================
+       GALLERY SECTION — FULLY REVAMPED
+    ============================================ */
+    .gallery-section { background: var(--olive); padding: 100px 5%; }
+    .gallery-section .section-label { color: rgba(255,255,255,0.55); }
+    .gallery-section .section-label::before { background: var(--gold-light); }
+    .gallery-section .section-heading { color: var(--cream); }
+    .gallery-section .section-heading em { color: var(--gold-light); }
+
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 60px;
+    }
+
+    .gal-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: var(--moss);
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.1);
+      aspect-ratio: 4/3;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gal-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gal-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* fallback placeholder shown when no real image */
+    .gal-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--moss) 0%, var(--olive-mid) 100%);
+      gap: 12px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .gal-placeholder svg { opacity: 0.5; }
+    .gal-placeholder p { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; }
+
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px 20px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      border-radius: 20px;
+    }
+
+    .gal-item:hover .gal-overlay {
+      opacity: 1;
+    }
+
+    .gal-cat {
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .gal-title {
+      font-family: 'Bodoni Moda', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 14px;
+    }
+
+    .gal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.6rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--black);
+      padding: 9px 20px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      width: fit-content;
+    }
+
+    .gal-btn:hover {
+      background: var(--gold-light);
+      transform: scale(1.04);
+    }
+
+    /* ============================================
+       LIGHTBOX
+    ============================================ */
+    .lightbox-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.94);
+      z-index: 9000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: min(90vw, 1100px);
+      max-height: 90vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: lbIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    @keyframes lbIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+
+    .lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    }
+
+    /* Placeholder shown in lightbox if no real img */
+    .lightbox-placeholder {
+      width: min(80vw, 800px);
+      height: min(60vh, 500px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background: linear-gradient(135deg, var(--moss) 0%, var(--olive-mid) 100%);
+      border-radius: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .lightbox-placeholder p { font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; }
+
+    .lightbox-close {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s, transform 0.2s;
+      z-index: 10;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+
+    .lightbox-close:hover {
+      background: var(--gold-light);
+      transform: scale(1.1) rotate(90deg);
+    }
+
+    .lightbox-close svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--black);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+
+    .lightbox-caption {
+      position: absolute;
+      bottom: -52px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    .lightbox-caption-cat {
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .lightbox-caption-title {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* PREV / NEXT arrows */
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s, transform 0.25s;
+      z-index: 11;
+    }
+
+    .lb-arrow:hover {
+      background: rgba(255,255,255,0.22);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .lb-arrow svg {
+      width: 20px;
+      height: 20px;
+      stroke: white;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .lb-prev { left: -60px; }
+    .lb-next { right: -60px; }
+
+    /* On small screens arrows move inside */
+    @media (max-width: 680px) {
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+      .lightbox-close { top: 8px; right: 8px; }
+      .lightbox-caption { bottom: -56px; }
+    }
+
+    /* CONTACT */
+    .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px,6vw,80px); }
+    .contact-heading { font-family: 'Bodoni Moda', serif; font-size: clamp(2.5rem,6vw,5rem); font-weight: 400; line-height: 1; margin-bottom: 36px; }
+    .contact-links { display: flex; flex-direction: column; gap: 20px; }
+    .contact-link-item { display: flex; align-items: center; gap: 18px; padding: 20px 24px; border: 1px solid rgba(74,94,43,0.2); border-radius: 20px; transition: all 0.3s; }
+    .contact-link-item:hover { background: var(--grass-light); border-color: var(--olive); }
+    .cli-label { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: #8a8a7a; margin-bottom: 4px; }
+    .cli-val { font-size: 0.9rem; color: var(--ink); text-decoration: none; font-weight: 500; }
+
+    /* FOOTER */
+    footer { background: var(--ink); padding: 40px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; color: rgba(255,255,255,0.7); letter-spacing: 2px; }
+    .footer-note { font-size: 0.65rem; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 1100px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left-panel { order: 2; border-right: none; padding: 60px 5%; }
+      .hero-right-image { order: 1; min-height: 55vh; }
+      .circle-winslette { width: 170px; height: 170px; top: 3%; right: 4%; }
+      .about-inner, .skills-layout, .contact { grid-template-columns: 1fr; gap: 48px; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .proj-card.featured .proj-placeholder { min-height: 400px; }
+      .gal-grid { grid-template-columns: repeat(2, 1fr); }
+      .hr-name { max-width: 80%; }
+    }
+
+    @media (max-width: 768px) {
+      .gal-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .gal-title { font-size: 1rem; }
+      .gal-overlay { padding: 16px 14px; opacity: 1; /* always show on touch */ background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, transparent 70%); }
+      .gal-btn { display: none; } /* hide button on touch — tap = open lightbox */
+    }
+
+    @media (max-width: 540px) {
+      .gal-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .gal-item { aspect-ratio: 1/1; border-radius: 14px; }
+      .gal-cat { font-size: 0.55rem; letter-spacing: 2px; }
+      .gal-title { font-size: 0.85rem; margin-bottom: 0; }
+    }
+
+    @media (max-width: 680px) {
+      nav { padding: 14px 5%; }
+      .nav-links a { font-size: 0.65rem; letter-spacing: 1.8px; }
+      .circle-winslette { width: 120px; height: 120px; top: 2%; right: 4%; border-width: 2px; }
+      .hr-name { font-size: 2rem; max-width: 100%; }
+      .hr-bio { font-size: 0.85rem; }
+      .section-heading { margin-bottom: 28px; }
+      .ed-card { padding: 24px 20px; }
+      .proj-info { padding: 20px 18px; }
+      .proj-title { font-size: 1.2rem; }
+      .contact-link-item { padding: 16px 20px; }
+      .cute-download-btn { padding: 8px 18px 8px 10px; }
+      .cute-btn-icon { width: 32px; height: 32px; }
+      .about, .skills, .projects, .gallery-section, .contact { padding: 70px 5%; }
+    }
+
+    @media (max-width: 480px) {
+      .circle-winslette { width: 95px; height: 95px; top: 1rem; right: 1rem; }
+      .hr-role { font-size: 0.6rem; padding: 5px 12px; }
+      .hr-issue-tag { font-size: 0.55rem; }
+      .cute-btn-main { font-size: 0.8rem; }
+    }
+
+    /* mock helper (unused but kept for safety) */
+    .mock-stripe,.mock-hed,.mock-row,.mock-line,.mock-btn,.mock-grid,.mock-card,.mock-hero{background:rgba(0,0,0,0.2);border-radius:8px;}
+    .mock-line{height:8px;background:#DDD;width:100%;margin:5px 0;}
+    .mock-btn{width:80px;height:28px;background:var(--olive-mid);border-radius:40px;}
+    .mock-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+    .mock-card{width:60px;height:60px;background:#B0B07A;border-radius:12px;}
+  </style>
+</head>
+<body>
+  <div class="cursor-dot" id="dot"></div>
+  <div class="cursor-ring" id="ring"></div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-arrow lb-prev" id="lb-prev" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" fill="none"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lb-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img class="lightbox-img" id="lb-img" src="" alt="" style="display:none;">
+      <div class="lightbox-placeholder" id="lb-placeholder" style="display:none;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <p id="lb-placeholder-text">Add your image</p>
+      </div>
+      <div class="lightbox-caption">
+        <div class="lightbox-caption-cat" id="lb-cat"></div>
+        <div class="lightbox-caption-title" id="lb-title"></div>
+      </div>
+    </div>
+    <button class="lb-arrow lb-next" id="lb-next" aria-label="Next image">
+      <svg viewBox="0 0 24 24" fill="none"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <nav id="nav">
+    <div class="nav-logo">KWT<span></span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left-panel">
+      <div class="hr-grass-pattern"></div>
+      <div class="hr-issue-tag">ATP Portfolio 2026</div>
+      <div class="circle-winslette">
+        <img class="circle-image" src="kep.png" alt="Keith Winslette">
+      </div>
+      <div class="hr-name">Keith<br><span>Winslette B.</span>Tollo</div>
+      <div class="hr-role">BS Architecture · ATP TRAINEE</div>
+      <p class="hr-bio">Lyceum of Aparri ATP Trainee. Merging architectural precision with digital craft — every line of code is a structural decision.</p>
+      <a href="#about" class="hr-scroll">Discover More<div class="scroll-line"></div></a>
+      <a class="cute-download-btn" href="https://canva.link/gecfhzwmjh8h4uv" download>
+        <img class="cute-btn-icon" src="bunny.jfif" alt="bunny icon">
+        <div class="cute-btn-text">
+          <span class="cute-btn-label">See more</span>
+          <span class="cute-btn-main">My Résumé ✦</span>
+        </div>
+      </a>
+      <div class="hr-ghost">K</div>
+    </div>
+    <div class="hero-right-image">
+      <img src="images/butterrrr.jpg" alt="background">
+      <div class="hero-issue">ATP Training Portfolio 2026<br>Lyceum of Aparri</div>
+      <div class="hero-sub">A BS Architecture student</div>
+      <p class="hero-desc">whose passion for spatial thinking and clean structure extends naturally into the digital world — where every layout is a blueprint.</p>
+      <div class="hero-grass">
+        <svg viewBox="0 0 800 160" preserveAspectRatio="none"><path d="M0,160 L0,70 L40,110 L80,50 L120,130 L160,40 L200,100 L240,60 L280,120 L320,70 L360,90 L400,40 L440,130 L480,90 L520,30 L560,110 L600,60 L640,140 L680,50 L720,110 L760,70 L800,100 L800,160 Z" fill="rgba(0,0,0,0.18)"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="vogue-divider">
+    <div class="vd-marquee">
+      <span>Keith Winslette Tollo</span><span class="accent">✦</span>
+      <span>BS Architecture</span><span class="accent">✦</span>
+      <span>ATP Trainee 2026</span><span class="accent">✦</span>
+      <span>Lyceum of Aparri</span><span class="accent">✦</span>
+      <span>Design & Code</span><span class="accent">✦</span>
+      <span>Keith Winslette Tollo</span><span class="accent">✦</span>
+      <span>BS Architecture</span><span class="accent">✦</span>
+      <span>ATP Trainee 2026</span>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <div class="section-label reveal">Story</div>
+        <h2 class="section-heading reveal reveal-d1">About<br><em>the Designer</em></h2>
+        <p class="reveal reveal-d2">I am Keith Winslette B. Tollo, a BS Architecture student from University of Saint Louis. Through ATP Training, I discovered that architecture and web development share the same DNA — structure, proportion, and purpose.</p>
+        <blockquote class="pullquote reveal reveal-d3">"Design is not only what it looks like and feels like. Design is how it works."</blockquote>
+      </div>
+      <div class="about-aside">
+        <div class="fact-block reveal"><div class="fact-num">02</div><div class="fact-label">Years of Design Study</div></div>
+        <div class="fact-block reveal reveal-d1"><div class="fact-num">03</div><div class="fact-label">Projects Completed</div></div>
+        <div class="fact-block reveal reveal-d2"><div class="fact-num">01</div><div class="fact-label">Discipline — Architecture</div></div>
+        <div class="photo-card reveal reveal-d3">
+          <div class="photo-card-text">"Where structure meets pixel — that's where I build."</div>
+          <div class="photo-card-tag">ATP · Lyceum of Aparri</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="skills-layout">
+      <div>
+        <div class="section-label reveal">Expertise</div>
+        <h2 class="section-heading reveal reveal-d1">Core<br><em>Skills</em></h2>
+        <div class="skill-bars">
+          <div class="skill-item"><div class="skill-top"><span class="skill-name">Microsoft Word</span><span class="skill-pct">90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90%"></div></div></div>
+          <div class="skill-item"><div class="skill-top"><span class="skill-name">PowerPoint</span><span class="skill-pct">90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90%"></div></div></div>
+          <div class="skill-item"><div class="skill-top"><span class="skill-name">Excel</span><span class="skill-pct">85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85%"></div></div></div>
+          <div class="skill-item"><div class="skill-top"><span class="skill-name">C++ Basics</span><span class="skill-pct">80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80%"></div></div></div>
+          <div class="skill-item"><div class="skill-top"><span class="skill-name">HTML</span><span class="skill-pct">95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95%"></div></div></div>
+          <div class="skill-item"><div class="skill-top"><span class="skill-name">CSS</span><span class="skill-pct">92%</span></div><div class="bar-track"><div class="bar-fill" data-w="92%"></div></div></div>
+          <div class="skill-item"><div class="skill-top"><span class="skill-name">Canva</span><span class="skill-pct">95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95%"></div></div></div>
+        </div>
+      </div>
+      <div class="skills-editorial">
+        <div class="ed-card"><div class="ed-card-num">01</div><div class="ed-card-title">Architectural Design</div><div class="ed-card-desc">Creating functional and creative designs through planning, drafting, and visualization.</div></div>
+        <div class="ed-card"><div class="ed-card-num">02</div><div class="ed-card-title">ATP Technical Skills</div><div class="ed-card-desc">Experienced in Microsoft Office, Canva, HTML, CSS, and JavaScript through ATP Training.</div></div>
+        <div class="ed-card"><div class="ed-card-num">03</div><div class="ed-card-title">Creativity & Problem Solving</div><div class="ed-card-desc">Combining architectural thinking and digital skills to develop effective and innovative solutions.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="section-label reveal">Work</div>
+    <h2 class="section-heading reveal reveal-d1">Featured<br><em>Projects</em></h2>
+    <div class="proj-grid">
+      <div class="proj-card featured">
+        <div class="proj-placeholder">
+          <img src="images/portweb.png" alt="Portfolio Website" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        </div>
+        <div class="proj-info"><div class="proj-cat">Web Design</div><div class="proj-title">Portfolio Website</div><div class="proj-link">View Project</div></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-placeholder" style="background:linear-gradient(135deg,#3D4F1F,#6B7E42);">
+          <img src="images/autobiog.png" alt="My Autobiography" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        </div>
+        <div class="proj-info"><div class="proj-cat">Canva</div><div class="proj-title">Canva Activity (My Autobiography)</div><div class="proj-link">View Project</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY SECTION ============ -->
+  <section class="gallery-section" id="portfolio">
+    <div class="section-label reveal">Portfolio</div>
+    <h2 class="section-heading reveal reveal-d1">Gallery<br><em>of Work</em></h2>
+
+    <!--
+      HOW TO ADD YOUR IMAGES:
+      Replace src="images/YOUR_IMAGE_1.jpg" etc. with your actual image paths.
+      Each gal-item has data-src, data-cat, data-title used by the lightbox.
+    -->
+    <div class="gal-grid" id="gal-grid">
+
+      <!-- Card 1: Web Design -->
+      <div class="gal-item"
+           data-src="images/portweb.png"
+           data-cat="Web Design"
+           data-title="Modern Portfolio"
+           tabindex="0"
+           role="button"
+           aria-label="View Modern Portfolio">
+        <img src="images/portweb.png" alt="Modern Portfolio" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="gal-placeholder" style="display:none;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <p>gallery1.jpg</p>
+        </div>
+        <div class="gal-overlay">
+          <div class="gal-cat">Web Design</div>
+          <div class="gal-title">Modern Portfolio</div>
+          <button class="gal-btn">View ↗</button>
+        </div>
+      </div>
+
+      <!-- Card 2: Microsoft Design -->
+      <div class="gal-item"
+           data-src="images/act11micro.png"
+           data-cat="Microsoft Design"
+           data-title="Microsoft Activities"
+           tabindex="0"
+           role="button"
+           aria-label="View Microsoft Activities">
+        <img src="images/act11micro.png" alt="Microsoft Activities" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="gal-placeholder" style="display:none;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg>
+          <p>gallery2.jpg</p>
+        </div>
+        <div class="gal-overlay">
+          <div class="gal-cat">Microsoft Design</div>
+          <div class="gal-title">Microsoft Activities</div>
+          <button class="gal-btn">View ↗</button>
+        </div>
+      </div>
+
+      <!-- Card 3: Work Immersion -->
+      <div class="gal-item"
+           data-src="images/floorplan.jfif"
+           data-cat="Work Immersion"
+           data-title="Architectural Plate"
+           tabindex="0"
+           role="button"
+           aria-label="View Architectural Plate">
+        <img src="images/floorplan.jfif" alt="Architectural Plate" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="gal-placeholder" style="display:none;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="images/floorplan.png"/><path d="M9 20v-6h6v6"/></svg>
+          <p>gallery3.jpg</p>
+        </div>
+        <div class="gal-overlay">
+          <div class="gal-cat">Work Immersion</div>
+          <div class="gal-title">Architectural Plate</div>
+          <button class="gal-btn">View ↗</button>
+        </div>
+      </div>
+
+      <!-- Card 4: Road Surveying -->
+      <div class="gal-item"
+           data-src="images/RS.jfif"
+           data-cat="Work Immersion"
+           data-title="Road Surveying"
+           tabindex="0"
+           role="button"
+           aria-label="View Road Surveying">
+        <img src="images/RS.jfif" alt="Road Surveying" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="gal-placeholder" style="display:none;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 17l6-6 4 4 8-8"/><circle cx="19" cy="5" r="2"/></svg>
+          <p>gallery4.jpg</p>
+        </div>
+        <div class="gal-overlay">
+          <div class="gal-cat">Work Immersion</div>
+          <div class="gal-title">Road Surveying</div>
+          <button class="gal-btn">View ↗</button>
+        </div>
+      </div>
+
+      <!-- Card 5: Road Surveying -->
+      <div class="gal-item"
+           data-src="images/ORSD.jfif"
+           data-cat="Work Immersion"
+           data-title="Organizing Road Surveying Data"
+           tabindex="0"
+           role="button"
+           aria-label="View Road Surveying">
+        <img src="images/ORSD.jfif" alt="Road Surveying" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="gal-placeholder" style="display:none;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 17l6-6 4 4 8-8"/><circle cx="19" cy="5" r="2"/></svg>
+          <p>gallery5.jpg</p>
+        </div>
+        <div class="gal-overlay">
+          <div class="gal-cat">Work Immersion</div>
+          <div class="gal-title">Organizing Road Surveying Data</div>
+          <button class="gal-btn">View ↗</button>
+        </div>
+      </div>
+
+      <!-- Card 6: Work Immersiion Experience -->
+      <div class="gal-item"
+           data-src="images/Work.jfif"
+           data-cat="Work Immersion"
+           data-title="Work Immersion Awarding"
+           tabindex="0"
+           role="button"
+           aria-label="View Road Surveying">
+        <img src="images/Work.jfif" alt="Road Surveying" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="gal-placeholder" style="display:none;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 17l6-6 4 4 8-8"/><circle cx="19" cy="5" r="2"/></svg>
+          <p>gallery6.jpg</p>
+        </div>
+        <div class="gal-overlay">
+          <div class="gal-cat">Work Immersion</div>
+          <div class="gal-title">Road Surveying</div>
+          <button class="gal-btn">View ↗</button>
+        </div>
+      </div>
+      
+
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <div class="section-label reveal">Let's Connect</div>
+      <h2 class="contact-heading reveal reveal-d1">Get<br><em>In Touch</em></h2>
+      <p class="reveal reveal-d2">Looking to collaborate on digital design or architectural visualization? Let's talk.</p>
+    </div>
+    <div class="contact-links reveal reveal-d3">
+      <div class="contact-link-item"><div><div class="cli-label">Email</div><a href="mailto:winslettetollo@gmail.com" class="cli-val">winslettetollo@gmail.com</a></div></div>
+      <div class="contact-link-item"><div><div class="cli-label">Phone</div><a href="tel:09667717885" class="cli-val">0966 771 7885</a></div></div>
+      <div class="contact-link-item"><div><div class="cli-label">Location</div><span class="cli-val">Lyceum of Aparri, Philippines</span></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">KWT.</div>
+    <div class="footer-note">© 2026 Keith Winslette B. Tollo — All Rights Reserved</div>
+  </footer>
+
+  <script>
+    /* ---- Custom Cursor ---- */
+    const dot = document.getElementById('dot');
+    const ring = document.getElementById('ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    });
+    (function animateRing() {
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    })();
+    document.querySelectorAll('a, button, .proj-card, .ed-card, .gal-item').forEach(el => {
+      el.addEventListener('mouseenter', () => { ring.style.width='56px'; ring.style.height='56px'; ring.style.borderColor='var(--olive-light)'; });
+      el.addEventListener('mouseleave', () => { ring.style.width='32px'; ring.style.height='32px'; ring.style.borderColor='var(--olive-mid)'; });
+    });
+
+    /* ---- Nav scroll ---- */
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ---- Reveal on scroll ---- */
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); revealObs.unobserve(e.target); }});
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* ---- Skill bars ---- */
+    const barObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const w = e.target.getAttribute('data-w');
+          if (w) e.target.style.width = w;
+          const si = e.target.closest('.skill-item');
+          if (si) si.classList.add('visible');
+          barObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.bar-fill').forEach(b => barObs.observe(b));
+
+    /* ---- Lightbox ---- */
+    const backdrop = document.getElementById('lightbox');
+    const lbImg    = document.getElementById('lb-img');
+    const lbPH     = document.getElementById('lb-placeholder');
+    const lbPHT    = document.getElementById('lb-placeholder-text');
+    const lbCat    = document.getElementById('lb-cat');
+    const lbTitle  = document.getElementById('lb-title');
+
+    const items = Array.from(document.querySelectorAll('.gal-item'));
+    let currentIdx = 0;
+
+    function openLightbox(idx) {
+      currentIdx = idx;
+      const item = items[idx];
+      const src   = item.dataset.src || '';
+      const cat   = item.dataset.cat || '';
+      const title = item.dataset.title || '';
+
+      lbCat.textContent   = cat;
+      lbTitle.textContent = title;
+
+      if (src) {
+        const testImg = new Image();
+        testImg.onload = () => {
+          lbImg.src = src; lbImg.alt = title;
+          lbImg.style.display = 'block';
+          lbPH.style.display = 'none';
+        };
+        testImg.onerror = () => {
+          lbImg.style.display = 'none';
+          lbPH.style.display = 'flex';
+          lbPHT.textContent = src.split('/').pop();
+        };
+        testImg.src = src;
+      } else {
+        lbImg.style.display = 'none';
+        lbPH.style.display = 'flex';
+        lbPHT.textContent = 'No image set';
+      }
+
+      backdrop.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => backdrop.style.opacity = '1');
+    }
+
+    function closeLightbox() {
+      backdrop.style.opacity = '0';
+      setTimeout(() => {
+        backdrop.style.display = 'none';
+        document.body.style.overflow = '';
+        lbImg.src = '';
+      }, 300);
+    }
+
+    function prevSlide() { openLightbox((currentIdx - 1 + items.length) % items.length); }
+    function nextSlide() { openLightbox((currentIdx + 1) % items.length); }
+
+    /* Attach to gallery items */
+    items.forEach((item, i) => {
+      item.addEventListener('click', () => openLightbox(i));
+      item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(i); }});
+    });
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); prevSlide(); });
+    document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); nextSlide(); });
+
+    /* Close on backdrop click */
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) closeLightbox(); });
+
+    /* Keyboard nav */
+    document.addEventListener('keydown', e => {
+      if (backdrop.style.display !== 'flex') return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft')  prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    });
+
+    /* Touch swipe support */
+    let touchStartX = 0;
+    backdrop.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    backdrop.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) dx < 0 ? nextSlide() : prevSlide();
+    }, { passive: true });
+  </script>
+</body>
+</html>
